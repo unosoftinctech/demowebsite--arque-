@@ -1,26 +1,236 @@
 @import "tailwindcss";
 
+/* Exact fonts from Arqos Framer project */
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url("https://framerusercontent.com/assets/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/EW5HJEX6O4L64XUWQA2XU7Q6BZ3B4JA4/ZWUP4SQYHHMMSS5LFHFFBX6DXL7C3DTU/H5EOHLIZH5K7IZK6SGYJI75L4KV6FUO7.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/5SZVFDB7V52TI6ULVC6J3WQZQCIZVDV5/ODYPSTCUDMKSTYIPTV4CLQ7URIK7XYBJ/YS3VPNVO4B3TOJMEXDGFZQ4TLZGGSRZC.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/HBNTRIISA5MEXGL5WPYI7CV2HIWTDV3Q/YDPDINVT673XLXNSTMLG4JNCZZMVVNPN/Y7SCNZJOT2MW5ADSGOFLDGH4TNL4JCQY.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://framerusercontent.com/assets/yDtI2UI8XcEg1W2je9XPN3Noo.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --token-orange: rgb(255, 87, 0);
+  --token-cream: rgb(241, 237, 233);
+  --token-cream-20: rgb(235, 229, 223);
+  --token-white: rgb(255, 255, 255);
+  --token-grey-20: rgb(242, 242, 242);
+  --token-grey-40: rgb(176, 176, 176);
+  --token-grey-60: rgb(92, 92, 92);
+  --token-grey-80: rgb(26, 26, 26);
+  --token-black: rgb(0, 0, 0);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-orange: var(--token-orange);
+  --color-cream: var(--token-cream);
+  --color-cream-20: var(--token-cream-20);
+  --color-grey-20: var(--token-grey-20);
+  --color-grey-40: var(--token-grey-40);
+  --color-grey-60: var(--token-grey-60);
+  --color-grey-80: var(--token-grey-80);
+  --font-sans: "Switzer", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "BDO Grotesk", "Switzer", sans-serif;
+  --font-inter: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: rgb(26, 26, 26);
+  color: rgb(241, 237, 233);
+  font-family: "Switzer", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(26, 26, 26);
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+/* Typography presets matching Framer TextStylePresetNodes */
+.text-h1 {
+  font-family: "Switzer", sans-serif;
+  font-size: clamp(38px, 4.45vw, 64px);
+  font-weight: 400;
+  line-height: 1em;
+  letter-spacing: -0.04em;
+}
+
+.text-h2 {
+  font-family: "Switzer", sans-serif;
+  font-size: clamp(32px, 3.75vw, 54px);
+  font-weight: 400;
+  line-height: 1em;
+  letter-spacing: -0.03em;
+}
+
+.text-h3 {
+  font-family: "Switzer", sans-serif;
+  font-size: clamp(26px, 2.65vw, 38px);
+  font-weight: 400;
+  line-height: 1em;
+  letter-spacing: -0.03em;
+}
+
+.text-h4 {
+  font-family: "Switzer", sans-serif;
+  font-size: clamp(20px, 1.66vw, 24px);
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: -0.02em;
+}
+
+.text-h5 {
+  font-family: "Switzer", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: -0.02em;
+}
+
+.text-h6 {
+  font-family: "Switzer", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4em;
+  letter-spacing: -0.02em;
+}
+
+.text-body {
+  font-family: "Switzer", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4em;
+  letter-spacing: -0.02em;
+}
+
+.text-body-m {
+  font-family: "Switzer", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4em;
+  letter-spacing: 0em;
+}
+
+.text-body-m-caps {
+  font-family: "Switzer", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3em;
+  text-transform: uppercase;
+}
+
+.text-body-s-caps {
+  font-family: "Switzer", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.text-body-s {
+  font-family: "Switzer", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6em;
+  letter-spacing: 0.02em;
+}
+
+.font-bdo {
+  font-family: "BDO Grotesk", "Switzer", sans-serif;
+}
+
+.font-bdo-ss {
+  font-family: "BDO Grotesk", "Switzer", sans-serif;
+  font-feature-settings: "ss04" on, "ss05" on;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: marquee-left 28s linear infinite;
+}
+
+.ticker-fade-mask {
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgb(0, 0, 0) 15%,
+    rgb(0, 0, 0) 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgb(0, 0, 0) 15%,
+    rgb(0, 0, 0) 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
